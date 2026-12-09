@@ -1,4 +1,4 @@
-# 🍑 Om Pandey — Interactive Developer Portfolio
+#  Om Pandey — Interactive Developer Portfolio
 
 An interactive, animation-rich personal portfolio built to showcase my work, technical skills, projects, achievements, and journey as a Computer Science student, AI Developer, Data Scientist, and Freelancer.
 
@@ -203,4 +203,4 @@ I enjoy building technology-driven products, exploring machine learning, develop
 
 ⭐ If you find this project interesting, feel free to explore the repository and connect with me.
 
-**Built with curiosity, creativity, and a little bit of peach. 🍑**
+**Built with curiosity, creativity, and a little bit of warmth. **
