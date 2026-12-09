@@ -19,9 +19,17 @@ export default function Skills() {
       board.current.style.height = ''
       if (animate) {
         const parent = board.current
-        els.sort(() => Math.random() - 0.5).forEach((el) => parent.appendChild(el))
+        const shuffled = [...els].sort(() => Math.random() - 0.5)
+        shuffled.forEach((el) => parent.appendChild(el))
+        // Animate the reflow itself on small screens; transform-only motion keeps
+        // the flex layout stable and avoids chips jumping outside the viewport.
+        gsap.fromTo(shuffled, { y: 16, scale: 0.82, rotate: () => gsap.utils.random(-5, 5), opacity: 0.55 }, {
+          y: 0, scale: 1, rotate: 0, opacity: 1, duration: 0.55,
+          stagger: 0.025, ease: 'back.out(1.7)', clearProps: 'transform,opacity',
+        })
+      } else {
+        els.forEach((el) => gsap.set(el, { clearProps: 'all' }))
       }
-      els.forEach((el) => gsap.set(el, { clearProps: 'all' }))
       return
     }
     const cols = innerWidth < 700 ? 3 : innerWidth < 1100 ? 4 : 5
