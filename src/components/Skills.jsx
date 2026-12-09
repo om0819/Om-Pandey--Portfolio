@@ -21,7 +21,7 @@ export default function Skills() {
         const parent = board.current
         els.sort(() => Math.random() - 0.5).forEach((el) => parent.appendChild(el))
       }
-      els.forEach((el, k) => gsap.to(el, { x: 0, y: 0, xPercent: 0, yPercent: 0, rotate: animate ? gsap.utils.random(-8, 8) : ((k * 29) % 13) - 6, duration: animate ? 0.8 : 0, ease: 'elastic.out(1, 0.6)' }))
+      els.forEach((el) => gsap.set(el, { clearProps: 'all' }))
       return
     }
     const cols = innerWidth < 700 ? 3 : innerWidth < 1100 ? 4 : 5
@@ -54,7 +54,7 @@ export default function Skills() {
   useGSAP(() => {
     gsap.to('.sk-title .squiggle path', { strokeDashoffset: 0, duration: 1.2, ease: 'power2.inOut', scrollTrigger: { trigger: '.sk-title', start: 'top 80%' } })
     gsap.from('.skill', { scale: 0, stagger: { each: 0.03, from: 'random' }, duration: 0.7, ease: 'back.out(2.6)', scrollTrigger: { trigger: board.current, start: 'top 80%' } })
-    Draggable.create('.skill', {
+    if (window.matchMedia('(min-width: 701px) and (hover: hover)').matches) Draggable.create('.skill', {
       bounds: board.current,
       onPress() { gsap.to(this.target, { scale: 1.15, rotate: 0, zIndex: 5, duration: 0.2 }) },
       onRelease() { gsap.to(this.target, { scale: 1, rotate: gsap.utils.random(-12, 12), zIndex: 1, duration: 0.6, ease: 'elastic.out(1, 0.5)' }) },
