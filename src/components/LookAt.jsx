@@ -100,33 +100,34 @@ export default function LookAt({ className = '', label = 'Om Pandey avatar' }) {
       if (!rect.width || !rect.height) return INITIAL_FRAME
       const nx = clamp(((event.clientX - rect.left) / rect.width - 0.5) * 2, -1, 1)
       const ny = clamp(((event.clientY - rect.top) / rect.height - 0.5) * 2, -1, 1)
-      if (Math.abs(nx) < 0.12 && Math.abs(ny) < 0.12) return INITIAL_FRAME
+      // A wider center dead-zone prevents twitchy frame changes for tiny movements.
+      if (Math.abs(nx) < 0.2 && Math.abs(ny) < 0.2) return INITIAL_FRAME
+      const strength = Math.max(Math.abs(nx), Math.abs(ny))
       if (Math.abs(nx) >= Math.abs(ny)) {
-        const [start, end] = nx < 0 ? RANGES.left : RANGES.right
-        return Math.round(lerp((start + end) / 2, nx < 0 ? start : end, Math.abs(nx)))
+        const edge = nx < 0 ? RANGES.left[0] : RANGES.right[1]
+        return Math.round(lerp(INITIAL_FRAME, edge, strength * 0.82))
       }
-      if (ny < 0) {
-        const [start, end] = RANGES.up
-        return Math.round(lerp((start + end) / 2, start, Math.abs(ny)))
-      }
-      const [start, end] = RANGES.down
-      return Math.round(lerp((start + end) / 2, end, Math.abs(ny)))
+      const edge = ny < 0 ? RANGES.up[1] : RANGES.down[1]
+      return Math.round(lerp(INITIAL_FRAME, edge, strength * 0.82))
     }
 
+    const canTrackPointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches
     const move = (event) => {
       state.target = getTargetFrame(event)
       const requested = clamp(Math.round(state.target), 0, TOTAL - 1)
-      loadFrame(requested)
-      // Request a small neighborhood so nearby pointer movements feel immediate.
+      loadFrame(requested, 'high')
+      // Warm adjacent frames to avoid visible stepping while the pointer moves.
       loadFrame(requested - 1)
       loadFrame(requested + 1)
     }
     const leave = () => { state.target = INITIAL_FRAME }
-    canvas.addEventListener('pointermove', move, { passive: true })
-    canvas.addEventListener('pointerleave', leave, { passive: true })
+    if (canTrackPointer) {
+      canvas.addEventListener('pointermove', move, { passive: true })
+      canvas.addEventListener('pointerleave', leave, { passive: true })
+    }
 
     const tick = () => {
-      state.current += (state.target - state.current) * 0.16
+      state.current += (state.target - state.current) * 0.085
       const index = clamp(Math.round(state.current), 0, TOTAL - 1)
       if (images[index]?.complete) draw(index)
       else if (!images[index]) loadFrame(index)
@@ -152,8 +153,10 @@ export default function LookAt({ className = '', label = 'Om Pandey avatar' }) {
       if (idleId !== null) cancelIdle(idleId)
       observer?.disconnect()
       window.removeEventListener('resize', resize)
-      canvas.removeEventListener('pointermove', move)
-      canvas.removeEventListener('pointerleave', leave)
+      if (canTrackPointer) {
+        canvas.removeEventListener('pointermove', move)
+        canvas.removeEventListener('pointerleave', leave)
+      }
       images.forEach((image) => {
         if (image) {
           image.onload = null
