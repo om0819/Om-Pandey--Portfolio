@@ -570,3 +570,11 @@ html { scroll-padding-top: 90px; }
   .wk-card, .cert-frame, .ab-stat, .polaroid { transition: none; }
   .wk-card:hover, .ab-stat:hover, .polaroid:hover { transform: none; translate: none; rotate: none; }
 }
+
+
+/* Directional hero interaction and reduced-motion accessibility */
+.hr-person { touch-action: none; outline: none; }
+.hr-person:focus-visible { outline: 3px solid var(--coral); outline-offset: -6px; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+}
