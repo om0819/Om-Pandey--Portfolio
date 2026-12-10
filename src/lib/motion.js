@@ -11,6 +11,9 @@ gsap.defaults({ ease: 'power4.out', duration: 1 })
 export let lenis = null
 export function startScroll() {
   if (lenis) return
+  // Prefer native scrolling on touch devices to avoid a second animation loop
+  // competing with the browser's compositor during finger-driven scrolling.
+  if (window.matchMedia('(hover: none) and (pointer: coarse)').matches) return
   history.scrollRestoration = 'manual'
   window.scrollTo(0, 0)
   lenis = new Lenis({ lerp: 0.1 })
