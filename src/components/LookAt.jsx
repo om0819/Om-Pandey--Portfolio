@@ -116,17 +116,53 @@ export default function LookAt({ className = '', label = 'Om Pandey avatar' }) {
     const move = (event) => {
       state.target = getTargetFrame(event)
       const requested = clamp(Math.round(state.target), 0, TOTAL - 1)
-      loadFrame(requested)
-      // Request a small neighborhood so nearby pointer movements feel immediate.
-      loadFrame(requested - 1)
-      loadFrame(requested + 1)
+      loadFrame(requested, 'high')
+      // Warm adjacent frames to avoid visible stepping while the pointer moves.
+      // Warm a small directional buffer to reduce decode stalls during fast movement.
+      for (let offset = -2; offset <= 2; offset += 1) {
+        if (offset !== 0) loadFrame(requested + offset, Math.abs(offset) === 1 ? 'high' : 'low')
+      }
     }
-    const leave = () => { state.target = INITIAL_FRAME }
+    const down = (event) => {
+      if (event.pointerType === 'touch') {
+        canvas.setPointerCapture?.(event.pointerId)
+        move(event)
+      }
+    }
+    const up = (event) => {
+      if (event.pointerType === 'touch') {
+        if (canvas.hasPointerCapture?.(event.pointerId)) canvas.releasePointerCapture(event.pointerId)
+        state.target = INITIAL_FRAME
+      }
+    }
+    const leave = (event) => {
+      if (event.pointerType === 'touch' || canvas.hasPointerCapture?.(event.pointerId)) return
+      state.target = INITIAL_FRAME
+    }
+    const keyMove = (event) => {
+      const directions = { ArrowLeft: RANGES.left, ArrowUp: RANGES.up, ArrowRight: RANGES.right, ArrowDown: RANGES.down }
+      if (event.key === 'Escape' || event.key === 'Home') {
+        event.preventDefault()
+        state.target = INITIAL_FRAME
+        return
+      }
+      const range = directions[event.key]
+      if (!range) return
+      event.preventDefault()
+      state.target = Math.round((range[0] + range[1]) / 2)
+      const requested = clamp(Math.round(state.target), 0, TOTAL - 1)
+      for (let offset = -2; offset <= 2; offset += 1) loadFrame(requested + offset, Math.abs(offset) <= 1 ? 'high' : 'low')
+    }
+    canvas.addEventListener('pointerdown', down, { passive: true })
     canvas.addEventListener('pointermove', move, { passive: true })
+    canvas.addEventListener('pointerup', up, { passive: true })
+    canvas.addEventListener('pointercancel', up, { passive: true })
     canvas.addEventListener('pointerleave', leave, { passive: true })
+    canvas.addEventListener('keydown', keyMove)
 
     const tick = () => {
-      state.current += (state.target - state.current) * 0.16
+      const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+      state.current += (state.target - state.current) * (reducedMotion ? 1 : 0.16)
       const index = clamp(Math.round(state.current), 0, TOTAL - 1)
       if (images[index]?.complete) draw(index)
       else if (!images[index]) loadFrame(index)
@@ -152,8 +188,12 @@ export default function LookAt({ className = '', label = 'Om Pandey avatar' }) {
       if (idleId !== null) cancelIdle(idleId)
       observer?.disconnect()
       window.removeEventListener('resize', resize)
+      canvas.removeEventListener('pointerdown', down)
       canvas.removeEventListener('pointermove', move)
+      canvas.removeEventListener('pointerup', up)
+      canvas.removeEventListener('pointercancel', up)
       canvas.removeEventListener('pointerleave', leave)
+      canvas.removeEventListener('keydown', keyMove)
       images.forEach((image) => {
         if (image) {
           image.onload = null
@@ -165,5 +205,5 @@ export default function LookAt({ className = '', label = 'Om Pandey avatar' }) {
     }
   }, [])
 
-  return <canvas ref={canvasRef} className={className} aria-label={label} role="img" />
+  return <canvas ref={canvasRef} className={className} aria-label={`${label}. Move the pointer or drag on touch screens to look in the available directions. Use arrow keys when focused; press Home or Escape to reset.`} aria-keyshortcuts="ArrowLeft ArrowUp ArrowRight ArrowDown Home Escape" role="img" tabIndex={0} />
 }

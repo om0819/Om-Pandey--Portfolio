@@ -1,0 +1,19 @@
+# Dependencies
+node_modules/
+
+# Production build
+dist/
+.vite/
+
+# Deployment metadata
+.vercel/
+
+# Environment variables
+.env
+.env.*
+!.env.example
+
+# Operating system and editor files
+.DS_Store
+*.log
+.vscode/

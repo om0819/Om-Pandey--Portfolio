@@ -466,3 +466,142 @@ html { scroll-padding-top: 90px; }
     scroll-behavior: auto !important;
   }
 }
+
+
+/* ═════════ Mobile layout stabilization ═════════
+   Keep the playful desktop motion, but make narrow screens calm and predictable. */
+@media (max-width: 760px) {
+  html, body, #root { width: 100%; max-width: 100%; overflow-x: clip; }
+  main, .section, .wrap { min-width: 0; }
+  .wrap { padding-inline: 20px; }
+  .section { padding-block: 72px; }
+  .sec-head { margin-bottom: 34px; }
+  .h2 { max-width: 100%; overflow-wrap: anywhere; }
+
+  .nav { left: 10px; right: 10px; width: auto; translate: 0 0; }
+  .nav.is-open { border-radius: 24px; }
+  .nav-sheet { width: 100%; }
+  .nav-sheet a { font-size: clamp(22px, 7vw, 28px); }
+
+  .hero { padding-top: 100px; padding-bottom: 22px; }
+  .hr-grid { width: 100%; gap: 18px; }
+  .hr-copy { min-width: 0; }
+  .hr-name { display: block; width: 100%; white-space: normal; overflow-wrap: anywhere; font-size: clamp(50px, 15vw, 76px); letter-spacing: -0.07em; line-height: .98; }
+  .hr-name-text { display: inline; }
+  .hr-sub { font-size: 17px; line-height: 1.55; }
+  .hr-counts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+  .hr-counts li { min-width: 0; }
+  .hr-counts b { font-size: clamp(21px, 6vw, 28px); }
+  .hr-counts span { font-size: 11px; line-height: 1.3; overflow-wrap: anywhere; }
+  .hr-ctas { gap: 10px; }
+  .hr-ctas .btn { min-height: 46px; height: auto; padding: 12px 16px; }
+  .hr-visual { width: 100%; max-width: 100%; height: clamp(300px, 88vw, 430px); margin-top: 4px; border-radius: 42% 42% 18px 18px / 18% 18% 12px 12px; }
+  .hr-person { max-width: none; }
+
+  .ab-grid { gap: 24px; }
+  .stack { width: min(82%, 330px); margin-bottom: 42px; }
+  .stack-hint { right: 50%; transform: translateX(50%); bottom: -36px; font-size: 20px; }
+  .ab-stats { gap: 10px; }
+  .ab-stat { min-width: 0; padding: 16px 14px; }
+  .ab-stat span { font-size: 13px; }
+
+  .wk-cards { width: 100%; max-width: 560px; gap: 16px; }
+  .wk-card { min-width: 0; }
+  .wk-body h3 { overflow-wrap: anywhere; }
+  .wk-art { aspect-ratio: 5 / 4; }
+
+  .jr-list { padding-left: 0; }
+  .jr-item, .jr-item.flip { grid-template-columns: 24px minmax(0, 1fr); grid-template-areas: 'dot photo' 'dot card'; column-gap: 12px; row-gap: 14px; margin-bottom: 42px; }
+  .jr-dot { width: 16px; height: 16px; border-width: 3px; box-shadow: 0 0 0 4px var(--peach); margin-top: 8px; }
+  .polaroid, .flip .polaroid { width: min(100%, 280px); justify-self: start; }
+  .jr-card, .flip .jr-card { width: 100%; max-width: none; min-width: 0; padding: 20px; border-radius: 20px; }
+  .jr-year { font-size: 36px; }
+  .jr-card h3 { font-size: 22px; overflow-wrap: anywhere; }
+  .jr-card p { overflow-wrap: anywhere; }
+  .jr-map, .jr-walker { display: none; }
+
+  .sk-head { align-items: flex-start; gap: 18px; }
+  .sk-side { width: 100%; align-items: flex-start; }
+  .sk-side .sec-note { font-size: 21px; }
+  .sk-board.flow { display: flex; flex-wrap: wrap; align-content: flex-start; justify-content: flex-start; gap: 9px; padding: 18px; min-height: 0; }
+  .sk-board.flow .skill { position: static !important; left: auto !important; top: auto !important; transform: none !important; rotate: 0deg !important; margin: 0; white-space: normal; max-width: 100%; font-size: 13px; line-height: 1.25; padding: 9px 12px; border-width: 2px; cursor: default; touch-action: pan-y; }
+  .sk-board.flow .skill:active { cursor: default; }
+
+  .ms-wall { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .cert-frame { min-width: 0; }
+  .cert-border { min-height: 148px; padding: 18px 10px 24px; }
+  .cert-border b { font-size: 13px; overflow-wrap: anywhere; }
+  .cert-by { font-size: 10px; }
+  .nums { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 18px; }
+  .num-val { font-size: clamp(38px, 11vw, 54px); }
+  .num-meta { align-items: flex-start; }
+  .num-meta b { font-size: 14px; }
+  .num-note { font-size: 12px; }
+
+  .ct-card { width: 100%; grid-template-columns: minmax(0, 1fr); gap: 10px; padding: 24px 20px; border-radius: 26px; }
+  .ct-copy, .ct-media { min-width: 0; }
+  .ct-copy .h2 { font-size: clamp(44px, 13vw, 66px); }
+  .ct-copy p { font-size: 16px; }
+  .ct-mail { gap: 10px; }
+  .ct-mail a { display: block; width: 100%; font-size: clamp(18px, 5.5vw, 24px); line-height: 1.3; overflow-wrap: anywhere; }
+  .ct-links { gap: 8px; }
+  .ct-links .btn { flex: 1 1 100%; justify-content: center; }
+  .ct-media { min-height: 260px; overflow: hidden; }
+  .ct-sticker { right: 50%; bottom: -10px; height: 100%; max-width: 100%; object-fit: contain; }
+  .ct-bubble { left: 2%; top: 0; font-size: 24px; }
+  .foot { gap: 8px; padding-top: 24px; }
+}
+
+@media (max-width: 380px) {
+  .wrap { padding-inline: 16px; }
+  .hr-grid { padding-inline: 16px; }
+  .hr-name { font-size: clamp(46px, 14.5vw, 58px); }
+  .hr-counts { gap: 7px; }
+  .hr-counts span { font-size: 10px; }
+  .ab-stats { grid-template-columns: 1fr 1fr; }
+  .ms-wall { gap: 8px; }
+  .cert-frame { padding: 6px; }
+  .cert-border { min-height: 136px; }
+  .ct-card { padding: 22px 16px; }
+}
+
+/* On touch devices, avoid scroll-linked floating transforms and hover-only movement. */
+@media (hover: none) and (pointer: coarse) {
+  .wk-card, .cert-frame, .ab-stat, .polaroid { transition: none; }
+  .wk-card:hover, .ab-stat:hover, .polaroid:hover { transform: none; translate: none; rotate: none; }
+}
+
+
+/* Directional hero interaction and reduced-motion accessibility */
+.hr-person { touch-action: none; outline: none; }
+.hr-person:focus-visible { outline: 3px solid var(--coral); outline-offset: -6px; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+}
+
+
+/* Hero directional interaction: clear touch guidance without changing the desktop art direction. */
+.hr-touch-hint { display: none; }
+@media (max-width: 760px) and (pointer: coarse) {
+  .hr-touch-hint {
+    display: block;
+    position: absolute;
+    z-index: 4;
+    left: 50%;
+    bottom: 12px;
+    translate: -50% 0;
+    width: max-content;
+    max-width: calc(100% - 28px);
+    padding: 7px 13px;
+    border: 1px solid rgba(36, 23, 20, 0.12);
+    border-radius: 999px;
+    background: rgba(245, 235, 221, 0.88);
+    color: var(--ink);
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1.3;
+    text-align: center;
+    pointer-events: none;
+    backdrop-filter: blur(8px);
+  }
+}
