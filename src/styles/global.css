@@ -578,3 +578,30 @@ html { scroll-padding-top: 90px; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
 }
+
+
+/* Hero directional interaction: clear touch guidance without changing the desktop art direction. */
+.hr-touch-hint { display: none; }
+@media (max-width: 760px) and (pointer: coarse) {
+  .hr-touch-hint {
+    display: block;
+    position: absolute;
+    z-index: 4;
+    left: 50%;
+    bottom: 12px;
+    translate: -50% 0;
+    width: max-content;
+    max-width: calc(100% - 28px);
+    padding: 7px 13px;
+    border: 1px solid rgba(36, 23, 20, 0.12);
+    border-radius: 999px;
+    background: rgba(245, 235, 221, 0.88);
+    color: var(--ink);
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1.3;
+    text-align: center;
+    pointer-events: none;
+    backdrop-filter: blur(8px);
+  }
+}
