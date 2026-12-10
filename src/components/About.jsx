@@ -21,7 +21,12 @@ function PhotoStack() {
         const pos = order.indexOf(i)
         return (
           <figure key={src} data-i={i} className={`stack-card ${pos === 0 ? "is-top" : ""}`} style={{ zIndex: 10 - pos, '--pos': pos }}>
-            <img src={src} alt={`Om, ${about.roles[i]}`} loading="lazy" />
+            <img
+              src={pos === 0 ? src : undefined}
+              alt={pos === 0 ? `Om, ${about.roles[i]}` : ''}
+              loading="lazy"
+              decoding="async"
+            />
             <figcaption><span className="role-kicker hand">I’m a</span><span className="role-name">{about.roles[i]}</span></figcaption>
           </figure>
         )
