@@ -118,15 +118,36 @@ export default function LookAt({ className = '', label = 'Om Pandey avatar' }) {
       const requested = clamp(Math.round(state.target), 0, TOTAL - 1)
       loadFrame(requested, 'high')
       // Warm adjacent frames to avoid visible stepping while the pointer moves.
-      loadFrame(requested - 1)
-      loadFrame(requested + 1)
+      // Warm a small directional buffer to reduce decode stalls during fast movement.
+      for (let offset = -2; offset <= 2; offset += 1) {
+        if (offset !== 0) loadFrame(requested + offset, Math.abs(offset) === 1 ? 'high' : 'low')
+      }
     }
-    const leave = () => { state.target = INITIAL_FRAME }
+    const leave = (event) => {
+      if (event.pointerType === 'touch') return
+      state.target = INITIAL_FRAME
+    }
+    const keyMove = (event) => {
+      const directions = { ArrowLeft: RANGES.left, ArrowUp: RANGES.up, ArrowRight: RANGES.right, ArrowDown: RANGES.down }
+      if (event.key === 'Escape' || event.key === 'Home') {
+        event.preventDefault()
+        state.target = INITIAL_FRAME
+        return
+      }
+      const range = directions[event.key]
+      if (!range) return
+      event.preventDefault()
+      state.target = Math.round((range[0] + range[1]) / 2)
+      const requested = clamp(Math.round(state.target), 0, TOTAL - 1)
+      for (let offset = -2; offset <= 2; offset += 1) loadFrame(requested + offset, Math.abs(offset) <= 1 ? 'high' : 'low')
+    }
     canvas.addEventListener('pointermove', move, { passive: true })
     canvas.addEventListener('pointerleave', leave, { passive: true })
+    canvas.addEventListener('keydown', keyMove)
 
     const tick = () => {
-      state.current += (state.target - state.current) * 0.16
+      const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+      state.current += (state.target - state.current) * (reducedMotion ? 1 : 0.16)
       const index = clamp(Math.round(state.current), 0, TOTAL - 1)
       if (images[index]?.complete) draw(index)
       else if (!images[index]) loadFrame(index)
@@ -154,6 +175,7 @@ export default function LookAt({ className = '', label = 'Om Pandey avatar' }) {
       window.removeEventListener('resize', resize)
       canvas.removeEventListener('pointermove', move)
       canvas.removeEventListener('pointerleave', leave)
+      canvas.removeEventListener('keydown', keyMove)
       images.forEach((image) => {
         if (image) {
           image.onload = null
@@ -165,5 +187,5 @@ export default function LookAt({ className = '', label = 'Om Pandey avatar' }) {
     }
   }, [])
 
-  return <canvas ref={canvasRef} className={className} aria-label={label} role="img" />
+  return <canvas ref={canvasRef} className={className} aria-label={`${label}. Move pointer or touch to look in a direction. Use arrow keys when focused; press Home to reset.`} role="img" tabIndex={0} />
 }
