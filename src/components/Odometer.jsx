@@ -1,7 +1,9 @@
 /** Mechanical odometer: each digit is a column of 0-9 (twice) that rolls into place. */
 export default function Odometer({ value }) {
   return (
-    <span className="odo" aria-label={String(value)}>
+    <span className="odo">
+      <span className="sr-only">{String(value)}</span>
+      <span aria-hidden="true">
       {String(value).split('').map((c, i) =>
         /\d/.test(c) ? (
           <span className="odo-win" key={i} aria-hidden="true">
@@ -9,6 +11,7 @@ export default function Odometer({ value }) {
           </span>
         ) : <span key={i} aria-hidden="true">{c}</span>,
       )}
+      </span>
     </span>
   )
 }
