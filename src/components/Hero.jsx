@@ -54,6 +54,7 @@ export default function Hero({ ready }) {
             move your cursor,<br />I’ll look at it!
             <Arrow />
           </div>
+          <p className="hr-touch-hint" aria-hidden="true">Drag to look around · Release to reset</p>
         </div>
       </div>
     </section>
