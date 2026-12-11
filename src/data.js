@@ -8,10 +8,10 @@
 export const profile = {
   name: 'OM',
   full: 'Om Pandey',
-  role: 'Data Scientist, AI Developer and a Freelancer',
+  role: 'AI/ML & Full-Stack Developer',
   location: 'Ghaziabad, India',
   email: 'ompandeyabesit08@gmail.com',
-  intro: 'I build friendly, AI-powered web apps with React, GSAP and Python, from the first pixel to the last API call.',
+  intro: 'I build AI-powered web applications and full-stack products with React, TypeScript, Python and modern machine learning tools.',
   github: 'https://github.com/om0819',
   linkedin: 'https://www.linkedin.com/in/om-pandey-71242633a/',
   resume:   'resume.pdf',
@@ -29,10 +29,10 @@ export const about = {
   // a fanned stack of photos: click it to shuffle through your roles
   photos: ['img/photos/portrait-tilt.jpg', 'img/photos/portrait-profile.jpg', 'img/photos/portrait-seated.jpg', 'img/photos/portrait-smile.jpg'],
   // one role per photo, shown under it (click the stack to cycle)
-  roles: [ 'Data Scientist' , ' AI Developer ' , 'Freelancer', 'UI/UX Designer'],
+  roles: [ 'AI/ML Developer' , 'Full-Stack Developer' , 'Data Analytics', 'UI/UX Designer'],
   paragraphs: [
-    "Hi! I'm Om Pandey, a data scientist, AI developer and B.Tech Computer Science student at ABES Institute Of Technology.",
-    'I love to do data mining, help businesses grow and create UGC ads for brands and SaaS products end to end: add AI features that actually help people.',
+    "Hi! I'm Om Pandey, an AI/ML and full-stack developer, and a B.Tech Computer Science student at ABES Institute of Technology.",
+    'I build AI-powered applications, explore machine learning and data analytics, and develop web products using React, TypeScript, Python and FastAPI.',
   ],
   stats: [
     { value: '7.00', label: 'CGPA' },
@@ -48,7 +48,7 @@ export const projects = [
     title: '🛍️ NeuralRetail',
     tag: 'Data Analytics · Retail Intelligence',
     visual: 'gauge',
-    text: 'Retail analytics project focused on customer purchasing behaviour, valuable customer segments, and actionable insights from transaction data.',
+    text: 'A retail data analytics project exploring customer purchasing behaviour, customer segmentation and actionable business insights from transaction data.',
     tech: ['Python', 'SQL', 'Machine Learning', 'Tableau', 'OpenAI'],
     link: 'https://github.com/om0819/NeuralRetail-Data-Analytics',
     color: '#FFE5D9',
@@ -57,7 +57,7 @@ export const projects = [
     title: 'SmartRail India',
     tag: 'Full-Stack · Intelligent Route Planning',
     visual: 'heatmap',
-    text: 'An intelligent multi-route railway journey planner. Its FastAPI route engine ranks direct and connecting journeys using station discovery, connection validation, availability, and smart scoring. Schedule and availability data in the prototype are synthetic, not official railway information.',
+    text: 'A full-stack intelligent railway journey planner. Its FastAPI route engine ranks direct and connecting journeys using station discovery, connection validation, availability and smart scoring. Schedule and availability data in the prototype are synthetic, not official railway information.',
     tech: ['React', 'TypeScript', 'Vite', 'NestJS', 'FastAPI', 'PostgreSQL', 'Prisma', 'Python'],
     color: '#FFD9CC',
   },
@@ -65,7 +65,7 @@ export const projects = [
     title: 'SkillBridge AI',
     tag: 'AI / ML · Competency & Job Readiness',
     visual: 'gauge',
-    text: 'An AI-powered competency and job-readiness platform with assessment scoring, skill classification, adaptive learning roadmaps, AI viva and mock interviews, and explainable readiness predictions.',
+    text: 'An AI/ML-powered competency and job-readiness platform featuring assessment scoring, skill classification, adaptive learning roadmaps, AI viva and mock interviews, and explainable readiness predictions.',
     tech: ['React', 'TypeScript', 'Tailwind CSS', 'FastAPI', 'Python', 'XGBoost', 'SHAP', 'Groq', 'MySQL'],
     color: '#FFEDE5',
   },
@@ -85,7 +85,7 @@ export const journey = [
     year: '2024–2028',
     title: 'B.Tech in Computer Science and Engineering',
     org: 'ABES Institute of Technology · Ghaziabad, India',
-    text: 'Pursuing a B.Tech in CSE with a CGPA of 7.0/10, building skills as Data Scientist, AI, and data analytics.',
+    text: 'Pursuing a B.Tech in CSE with a CGPA of 7.0/10, building skills in AI, data analytics and software development.',
     photo: 'img/photos/portrait-seated.jpg',
     note: 'where the journey began'
   },
