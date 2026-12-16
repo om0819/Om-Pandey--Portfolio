@@ -8,10 +8,10 @@
 export const profile = {
   name: 'OM',
   full: 'Om Pandey',
-  role: 'AI/ML & Full-Stack Developer',
+  role: 'AI/ML Developer · Full-Stack Developer · Data Analyst',
   location: 'Ghaziabad, India',
   email: 'ompandeyabesit08@gmail.com',
-  intro: 'I build AI-powered web applications and full-stack products with React, TypeScript, Python and modern machine learning tools.',
+  intro: 'I work across AI/ML, full-stack development and data analytics, building useful digital products and exploring data-driven solutions with Python, SQL, Tableau, React and FastAPI.',
   github: 'https://github.com/om0819',
   linkedin: 'https://www.linkedin.com/in/om-pandey-71242633a/',
   resume:   'resume.pdf',
@@ -29,10 +29,10 @@ export const about = {
   // a fanned stack of photos: click it to shuffle through your roles
   photos: ['img/photos/portrait-tilt.jpg', 'img/photos/portrait-profile.jpg', 'img/photos/portrait-seated.jpg', 'img/photos/portrait-smile.jpg'],
   // one role per photo, shown under it (click the stack to cycle)
-  roles: [ 'AI/ML Developer' , 'Full-Stack Developer' , 'Data Analytics', 'UI/UX Designer'],
+  roles: [ 'AI/ML Developer' , 'Full-Stack Developer' , 'Data Analyst', 'Aspiring Data Scientist'],
   paragraphs: [
-    "Hi! I'm Om Pandey, an AI/ML and full-stack developer, and a B.Tech Computer Science student at ABES Institute of Technology.",
-    'I build AI-powered applications, explore machine learning and data analytics, and develop web products using React, TypeScript, Python and FastAPI.',
+    "Hi! I'm Om Pandey, a B.Tech Computer Science student at ABES Institute of Technology, exploring AI/ML, full-stack development and data analytics.",
+    'I build AI-powered applications and web products, analyze data with Python, SQL and Tableau, and explore data science and machine learning to solve practical problems.',
   ],
   stats: [
     { value: '7.00', label: 'CGPA' },
