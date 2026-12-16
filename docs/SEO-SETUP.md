@@ -1,15 +1,15 @@
 # SEO setup
 
 ## Primary positioning
-- Primary identity: AI/ML & Full-Stack Developer.
-- Supporting topics: machine learning, data analytics, React, TypeScript, Python and FastAPI.
+- Primary identity: Om Pandey, Computer Science student, AI/ML Developer, Full-Stack Developer and Data Analyst; aspiring Data Scientist.
+- Supporting topics: machine learning, data analytics, data science, Python, SQL, Tableau, React, TypeScript and FastAPI.
 - Canonical portfolio URL: https://ompandey-beta.vercel.app/
 
 ## Implemented
 - Search-focused page title and concise meta description.
 - Index/follow directives and self-referencing canonical URL.
 - Open Graph and X/Twitter sharing metadata with absolute HTTPS social-image URLs.
-- Person JSON-LD with profile URL, image, education, location, social profiles and relevant skills.
+- Connected WebSite, WebPage and Person JSON-LD entities with stable IDs, education, location, social profiles and relevant skills.
 - Project descriptions use accurate, descriptive language for the work shown.
 - Favicon and hero-image preload.
 - `public/robots.txt` allows crawling and references the sitemap.
@@ -19,7 +19,7 @@
 1. Verify the domain in Google Search Console and Bing Webmaster Tools.
 2. Submit `https://ompandey-beta.vercel.app/sitemap.xml` in Search Console and Bing Webmaster Tools.
 3. Use URL Inspection to request indexing and check Google's rendered view.
-4. Validate the Person structured data and social preview after deployment.
+4. Validate the WebSite, WebPage and Person structured data and social preview after deployment.
 5. Revisit the sitemap whenever new indexable routes are added.
 
 ## Technical considerations
